@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জীববিজ্ঞান ২য় পত্র — অধ্যায় ৪ (রক্ত ও সঞ্চালন) CQ পরীক্ষা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --accent: #0d9488;
+      --accent-soft: #ccfbf1;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      margin: 0;
+      padding: 0;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+    }
+
+    .fast-btn {
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .fast-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cq-select-card.active-cq {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    #toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      max-width: 90vw;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 theme-card shadow-sm backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-xl shadow">
+          ✍️
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">জীববিজ্ঞান ২য় পত্র — অধ্যায় ৪ (CQ)</h1>
+          <p class="text-xs theme-muted">রক্ত ও সঞ্চালন • সৃজনশীল প্রশ্ন (৩টি থেকে যেকোনো ২টি • ২০ নম্বর)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="header-roll-badge" class="hidden px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-teal-600/15 text-teal-600 dark:text-teal-300 border border-teal-500/30">
+          রোল: <span id="header-roll-text">-----</span>
+        </span>
+
+        <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+          ⏳ সময় উন্মুক্ত
+        </span>
+
+        <button id="theme-toggle-btn" type="button" class="fast-btn px-3.5 py-2 rounded-xl theme-subtle text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm hover:border-teal-500">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Night Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Selection Progress Bar (shown only during active CQ exam) -->
+    <div id="cq-progress-bar-wrap" class="hidden border-t border-slate-200/60 dark:border-slate-700/60 px-4 py-2 theme-subtle">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+        <span class="font-semibold">
+          নির্বাচিত CQ: <span id="selected-cq-count" class="text-teal-600 dark:text-teal-400 font-bold">০</span> / ২
+          <span class="theme-muted ml-2">• যুক্ত ছবি: <span id="uploaded-photo-count" class="font-bold">০</span>টি</span>
+        </span>
+        <button type="button" id="top-cq-submit-btn" class="fast-btn px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs sm:text-sm">
+          উত্তরপত্র জমা দিন
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- SCREEN 1: LOGIN / ROLL VERIFICATION -->
+    <section id="login-screen" class="max-w-md mx-auto mt-4 sm:mt-10">
+      <div class="theme-card rounded-2xl p-6 sm:p-8 shadow-lg">
+        <div class="text-center mb-6">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-teal-600/15 text-teal-600 dark:text-teal-400 text-3xl mb-3">
+            📝
+          </div>
+          <h2 class="text-2xl font-bold">CQ পরীক্ষার্থী প্রবেশদ্বার</h2>
+          <p class="text-sm theme-muted mt-1">সৃজনশীল পরীক্ষা শুরু করতে তোমার নাম ও ৫ অঙ্কের রোল নম্বর দাও</p>
+        </div>
+
+        <form id="login-form" class="space-y-4" novalidate>
+          <div>
+            <label for="student-name" class="block text-sm font-semibold mb-1.5">পরীক্ষার্থীর নাম</label>
+            <input
+              id="student-name"
+              type="text"
+              placeholder="তোমার পূর্ণ নাম লেখো"
+              class="w-full px-4 py-3 rounded-xl theme-subtle focus:outline-none focus:ring-2 focus:ring-teal-500 text-base"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="student-roll" class="block text-sm font-semibold mb-1.5">৫ অঙ্কের রোল নম্বর</label>
+            <input
+              id="student-roll"
+              type="text"
+              inputmode="numeric"
+              maxlength="5"
+              placeholder="৫ সংখ্যার রোল নম্বর দাও"
+              class="w-full px-4 py-3 rounded-xl theme-subtle focus:outline-none focus:ring-2 focus:ring-teal-500 text-lg font-bold tracking-widest"
+              required
+            />
+          </div>
+
+          <div id="login-error" class="hidden p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-sm font-semibold"></div>
+
+          <div class="p-3.5 rounded-xl theme-subtle text-xs theme-muted space-y-1">
+            <p class="font-semibold text-teal-600 dark:text-teal-400">গুরুত্বপূর্ণ নির্দেশাবলি:</p>
+            <p>• মোট ৩টি সৃজনশীল প্রশ্ন (CQ) থেকে <strong>যেকোনো ২টি</strong> প্রশ্নের উত্তর দিতে হবে (প্রতিটি ১০ নম্বর, মোট ২০ নম্বর)।</p>
+            <p>• <strong>সময় উন্মুক্ত:</strong> কোনো নির্ধারিত টাইমার নেই; তুমি নিজে সাবমিট বাটনে চাপলেই জমা হবে।</p>
+            <p>• খাতায় লিখে ক্যামেরা দিয়ে ছবি তুলতে বা গ্যালারি থেকে ছবি দিতে পারো ।</p>
+            <p>• একটি রোল নম্বর দিয়ে একবার জমা দিলে পরবর্তীতে একই রোল দিয়ে প্রবেশ করলে পূর্বের জমা দেওয়া তথ্য ও সমাধান দেখাবে।</p>
+          </div>
+
+          <button
+            id="start-cq-btn"
+            type="submit"
+            class="fast-btn w-full py-3.5 px-6 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-md flex items-center justify-center gap-2"
+          >
+            <span id="start-cq-btn-text">CQ প্রশ্ন দেখুন</span>
+            <span>➔</span>
+          </button>
+        </form>
+
+        <!-- Mentor Private Access Toggle & Panel -->
+        <div class="mt-6 pt-5 border-t border-slate-200/70 dark:border-slate-700/70">
+          <button
+            id="toggle-mentor-login-btn"
+            type="button"
+            class="fast-btn w-full py-2.5 px-4 rounded-xl theme-subtle hover:border-teal-500 text-xs sm:text-sm font-bold flex items-center justify-center gap-2"
+          >
+            <span>🔐</span>
+            <span>মেন্টর খাতা চেক (রোল + পাসওয়ার্ড)</span>
+          </button>
+
+          <form id="mentor-login-form" class="hidden mt-4 space-y-3 p-4 rounded-xl theme-subtle" novalidate>
+            <p class="text-xs font-bold text-teal-600 dark:text-teal-400">শুধুমাত্র মেন্টর প্রবেশাধিকার</p>
+            <div>
+              <label for="mentor-target-roll" class="block text-xs font-semibold mb-1">শিক্ষার্থীর ৫ অঙ্কের রোল নম্বর</label>
+              <input
+                id="mentor-target-roll"
+                type="text"
+                inputmode="numeric"
+                maxlength="5"
+                placeholder="যেমন: 48291"
+                class="w-full px-3.5 py-2.5 rounded-xl theme-card focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-bold tracking-widest"
+                required
+              />
+            </div>
+            <div>
+              <label for="mentor-secret-pass" class="block text-xs font-semibold mb-1">মেন্টর পাসওয়ার্ড</label>
+              <input
+                id="mentor-secret-pass"
+                type="password"
+                placeholder="গোপন মেন্টর পাসওয়ার্ড দাও"
+                class="w-full px-3.5 py-2.5 rounded-xl theme-card focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm font-semibold"
+                required
+              />
+            </div>
+            <div id="mentor-login-error" class="hidden p-2.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-600 dark:text-rose-300 text-xs font-semibold"></div>
+            <button
+              id="mentor-open-sheet-btn"
+              type="submit"
+              class="fast-btn w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 dark:bg-teal-600 dark:hover:bg-teal-700 text-white text-xs sm:text-sm font-bold"
+            >
+              খাতা ও ছবি দেখুন
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE CQ EXAM -->
+    <section id="cq-exam-screen" class="hidden space-y-6">
+      <div class="theme-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div>
+          <p class="text-xs theme-muted">পরীক্ষার্থী</p>
+          <p class="font-bold text-base sm:text-lg">
+            <span id="cq-student-name">শিক্ষার্থী</span>
+            <span class="text-sm font-normal theme-muted">(রোল: <span id="cq-student-roll"></span>)</span>
+          </p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs theme-muted">নিয়মাবলি</p>
+          <p class="font-semibold text-sm sm:text-base text-teal-600 dark:text-teal-400">৩টি CQ থেকে যেকোনো ২টি নির্বাচন করো</p>
+        </div>
+      </div>
+
+      <!-- 3 CQ Questions Container -->
+      <div id="cq-questions-container" class="space-y-5"></div>
+
+      <!-- Optional Student Note -->
+      <div class="theme-card rounded-2xl p-5 shadow-xs space-y-2">
+        <label for="cq-student-note" class="block text-sm font-bold">অতিরিক্ত মন্তব্য / নোট (ঐচ্ছিক)</label>
+        <textarea
+          id="cq-student-note"
+          rows="2"
+          placeholder="কোনো মন্তব্য বা বিশেষ তথ্য থাকলে এখানে লিখতে পারো..."
+          class="w-full px-4 py-2.5 rounded-xl theme-subtle focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+        ></textarea>
+      </div>
+
+      <!-- Bottom Submit Box -->
+      <div class="theme-card rounded-2xl p-6 text-center shadow-md space-y-3">
+        <p class="text-sm theme-muted">যেকোনো ২টি CQ নির্বাচন করে (ছবি যুক্ত করলে বা না করলেও) নিচের বাটনে ক্লিক করে উত্তরপত্র জমা দাও।</p>
+        <div id="cq-submit-status" class="hidden text-sm font-semibold text-teal-600 dark:text-teal-400"></div>
+        <button
+          id="bottom-cq-submit-btn"
+          type="button"
+          class="fast-btn w-full sm:w-auto px-10 py-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-lg shadow-lg"
+        >
+          CQ উত্তরপত্র জমা দিন (Submit)
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: SUBMITTED SUMMARY, MENTOR VIEWER & SOLVE SHEET -->
+    <section id="cq-result-screen" class="hidden space-y-6">
+      <div id="cq-locked-banner" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200 flex items-center gap-3">
+        <span class="text-2xl">🔒</span>
+        <div class="text-sm">
+          <p class="font-bold">এই রোল নম্বরটি দিয়ে ইতোপূর্বে CQ উত্তরপত্র জমা দেওয়া হয়েছে!</p>
+          <p>নিচে তোমার সংরক্ষিত জমা তথ্য, খাতার ছবি ও সলভ শিট দেওয়া হলো।</p>
+        </div>
+      </div>
+
+      <div class="theme-card rounded-2xl p-6 sm:p-8 shadow-lg space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/70 dark:border-slate-700/70 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-600/15 text-teal-600 dark:text-teal-300 mb-2">
+              CQ উত্তরপত্র গৃহীত হয়েছে
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold" id="res-cq-name">শিক্ষার্থীর নাম</h2>
+            <p class="text-sm theme-muted mt-0.5">
+              রোল নম্বর: <strong id="res-cq-roll" class="text-teal-600 dark:text-teal-400">-----</strong>
+              • জমা দেওয়ার সময়: <span id="res-cq-time">-</span>
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              id="download-cq-solve-btn"
+              type="button"
+              class="fast-btn px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md flex items-center gap-2"
+            >
+              <span>📥</span>
+              <span>CQ সলভ শিট ডাউনলোড করুন (White)</span>
+            </button>
+            <button
+              id="print-cq-solve-btn"
+              type="button"
+              class="fast-btn px-4 py-3.5 rounded-xl theme-subtle hover:border-teal-500 font-bold text-sm flex items-center gap-2"
+            >
+              <span>🖨️</span>
+              <span>প্রিন্ট / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-teal-600/10 border border-teal-500/30">
+            <p class="text-xs theme-muted font-semibold">নির্বাচিত CQ প্রশ্ন</p>
+            <p class="text-lg font-extrabold text-teal-600 dark:text-teal-400 mt-1" id="res-cq-selected">-</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-600/10 border border-emerald-500/30">
+            <p class="text-xs theme-muted font-semibold">সংযুক্ত খাতার ছবি</p>
+            <p class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1" id="res-cq-photos">০টি</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-500/10 border border-slate-500/30">
+            <p class="text-xs theme-muted font-semibold">মোট পূর্ণমান</p>
+            <p class="text-lg font-extrabold mt-1">২০ নম্বর (২ × ১০)</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-600/10 border border-indigo-500/30">
+            <p class="text-xs theme-muted font-semibold">মেন্টর প্রদত্ত প্রাপ্ত নম্বর</p>
+            <p class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400 mt-1" id="res-cq-obtained-marks">অপেক্ষমাণ</p>
+          </div>
+        </div>
+
+        <div id="res-cq-mentor-remark-box" class="hidden p-4 rounded-xl theme-subtle border border-indigo-500/30 text-sm">
+          <p class="font-bold text-indigo-600 dark:text-indigo-400 mb-1">মেন্টরের মন্তব্য</p>
+          <p id="res-cq-mentor-remark-text" class="theme-muted"></p>
+        </div>
+
+        <div id="res-cq-note-box" class="hidden p-4 rounded-xl theme-subtle border border-slate-300/60 dark:border-slate-700/60 text-sm">
+          <p class="font-bold text-teal-600 dark:text-teal-400 mb-1">পরীক্ষার্থীর নোট</p>
+          <p id="res-cq-note-text" class="theme-muted"></p>
+        </div>
+
+        <div id="formspree-cq-status" class="text-xs theme-muted flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span id="formspree-cq-icon">⏳</span>
+            <span id="formspree-cq-text">তথ্য যাচাই করা হচ্ছে...</span>
+          </div>
+          <button
+            id="retry-formspree-cq-btn"
+            type="button"
+            class="hidden fast-btn px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs"
+          >
+            ↻ Formspree-তে আবার পাঠান
+          </button>
+        </div>
+      </div>
+
+      <!-- Mentor Answer Sheet Viewer Section (Works even if i.ibb.co times out) -->
+      <div id="mentor-viewer-panel" class="theme-card rounded-2xl p-6 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-bold">👨‍🏫 মেন্টর খাতা ভিউয়ার</h3>
+            <p class="text-xs theme-muted">`i.ibb.co` ব্লক বা স্লো থাকলেও সংরক্ষিত ছবি এখান থেকে সরাসরি দেখা ও ডাউনলোড করা যাবে</p>
+          </div>
+        </div>
+        <div id="mentor-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Mentor Grading Panel (Visible when logged in with Mentor Password) -->
+        <div id="mentor-grading-box" class="hidden p-4 sm:p-5 rounded-2xl theme-subtle border border-indigo-500/40 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-bold text-indigo-600 dark:text-indigo-400">✍️ মেন্টর নম্বর প্রদান প্যানেল</h4>
+              <p class="text-xs theme-muted">নম্বর সেভ করলে শিক্ষার্থী তার রোল দিয়ে প্রবেশ করলে প্রাপ্ত নম্বর দেখতে পাবে</p>
+            </div>
+            <span id="mentor-marks-saved-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+              ✓ নম্বর সংরক্ষিত
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="mentor-marks-input" class="block text-xs font-semibold mb-1">প্রাপ্ত নম্বর (০ – ২০)</label>
+              <input
+                id="mentor-marks-input"
+                type="number"
+                min="0"
+                max="20"
+                step="0.5"
+                placeholder="যেমন: ১৬.৫"
+                class="w-full px-3.5 py-2.5 rounded-xl theme-card focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-bold"
+              />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="mentor-remark-input" class="block text-xs font-semibold mb-1">মেন্টরের মন্তব্য (ঐচ্ছিক)</label>
+              <input
+                id="mentor-remark-input"
+                type="text"
+                placeholder="যেমন: চিত্র ও বিশ্লেষণ ভালো হয়েছে"
+                class="w-full px-3.5 py-2.5 rounded-xl theme-card focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p id="mentor-grade-status" class="text-xs font-semibold theme-muted"></p>
+            <button
+              id="save-mentor-marks-btn"
+              type="button"
+              class="fast-btn px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm"
+            >
+              প্রাপ্ত নম্বর সেভ করুন
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CQ Solve Guide Section -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold px-1">সৃজনশীল প্রশ্ন ও সমাধান গাইডলাইন</h3>
+        <div id="cq-solve-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal Confirmation -->
+  <div id="cq-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="theme-card rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-xl font-bold">CQ উত্তরপত্র জমা নিশ্চিত করুন</h3>
+      <p id="cq-confirm-text" class="text-sm theme-muted">তুমি কি নিশ্চিতভাবে উত্তরপত্র জমা দিতে চাও?</p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button id="cancel-cq-submit-btn" type="button" class="fast-btn px-4 py-2.5 rounded-xl theme-subtle font-semibold text-sm">
+          ফিরে যান
+        </button>
+        <button id="confirm-cq-submit-btn" type="button" class="fast-btn px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm">
+          হ্যাঁ, জমা দিন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="theme-card px-4 py-3 rounded-xl shadow-xl border-l-4 border-teal-500 text-sm font-semibold flex items-center gap-2">
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-message">বার্তা</span>
+  </div>
+
+  <!-- Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIGURATION & ALLOWED ROLLS
+    // =========================================================================
+    const ALLOWED_ROLLS = new Set([
+      "48291", "73915", "19406", "85623", "30748",
+      "62194", "94510", "27835", "51369", "80472"
+    ]);
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/xbgydyya";
+    const IMGBB_API_KEY = "9a573c4840014295ec17c1c21617e969";
+    const LOCAL_STORAGE_PREFIX = "hsc_bio_ch4_cq_v1_";
+    const MENTOR_PASSWORDS = new Set([
+      "SHIHAB-BIO-901",
+      "MENTOR-CH4-775",
+      "BIO-GUARD-418",
+      "EXAM-KEY-632",
+      "CHECK-CQ-849"
+    ]);
+
+    // =========================================================================
+    // 2. 3 CREATIVE QUESTIONS (ANY 2 TO ANSWER; Q3 (ক) = "লসিকা কী?")
+    // =========================================================================
+    const CQ_QUESTIONS = [
+      {
+        id: 1,
+        label: "CQ ১",
+        stimulus: "সাগরের হৃৎপিণ্ডের করোনারি ধমনিতে ব্লক ধরা পড়ল। অন্যদিকে জনির করোনারি গহ্বর সংকীর্ণ হয়ে রক্ত চলাচলে বাধাপ্রাপ্ত হচ্ছে। দু'জনকে ডাক্তার দু'রকম চিকিৎসা নিতে বললেন।",
+        parts: {
+          ক: "ফ্যাগোসাইটোসিস কী?",
+          খ: "রক্তনালির ভিতর রক্ত তঞ্চন হয় না কেন?",
+          গ: "উদ্দীপকে উল্লিখিত অঙ্গটির লম্বচ্ছেদের চিহ্নিত চিত্র অঙ্কন করো।",
+          ঘ: "উদ্দীপকে উল্লিখিত সাগর ও জনির চিকিৎসা পদ্ধতির ভিন্নতাগুলো বিশ্লেষণ করো।"
+        },
+        guide: {
+          ক: "যে বিশেষ শারীরবৃত্তীয় প্রক্রিয়ায় শ্বেত রক্তকণিকা (যেমন—নিউট্রোফিল, মনোসাইট) বা বিশেষ কোষ ক্ষণপদ সৃষ্টির মাধ্যমে দেহে প্রবেশকারী জীবাণু বা ক্ষতিকর কণাকে গিলে ফেলে ও এনজাইমের সাহায্যে হজম করে ধ্বংস করে, তাকে ফ্যাগোসাইটোসিস বলে।",
+          খ: "স্বাভাবিক অবস্থায় রক্তনালির এন্ডোথেলিয়াম মসৃণ থাকে এবং যকৃত ও ম্যাক্রোফেজ থেকে নিঃসৃত হেপারিন নামক প্রাকৃতিক অ্যান্টিকোয়াগুল্যান্ট রক্ত জমাট বাঁধতে বাধা দেয়; এছাড়া থ্রম্বিন বা সক্রিয় থ্রম্বোপ্লাস্টিন অভাবে রক্তনালির ভেতর রক্ত তঞ্চন ঘটে না।",
+          গ: "মানব হৃৎপিণ্ডের লম্বচ্ছেদের পরিচ্ছন্ন চিত্র অঙ্কন করে ডান ও বাম অলিন্দ, ডান ও বাম নিলয়, ট্রাইকাসপিড ও বাইকাসপিড কপাটিকা, অ্যাওর্টা, পালমোনারি ধমনি ও শিরা, ভেনাক্যাভা এবং সেপ্টাম স্পষ্টভাবে চিহ্নিত করতে হবে।",
+          ঘ: "করোনারি ধমনিতে ব্লক বা অবরোধ দূর করতে সাগরের ক্ষেত্রে এনজিওপ্লাস্টি (স্টেন্টিং) বা করোনারি বাইপাস সার্জারি (CABG) প্রয়োজন হতে পারে; অন্যদিকে করোনারি গহ্বর/লুমেন সংকীর্ণ হলে ওষুধ, জীবনযাপন নিয়ন্ত্রণ বা লুমেন প্রশস্তকরণ/রক্তপ্রবাহ সচল রাখার পদ্ধতির প্রয়োগ ও ঝুঁকি-সুবিধার তুলনামূলক বিশ্লেষণ করতে হবে।"
+        }
+      },
+      {
+        id: 2,
+        label: "CQ ২",
+        stimulus: "শ্রেণিকক্ষে শিক্ষক হৃৎপিণ্ডের কপাটিকা নিয়ে আলোচনা করলেন এবং রক্তচাপ নিয়ন্ত্রণে রক্তের আয়তনের ভূমিকার কথাও উল্লেখ করেন।",
+        parts: {
+          ক: "স্ট্রোক কী?",
+          খ: "সেকেন্ড পেসমেকার বলতে কী বুঝায়?",
+          গ: "উদ্দীপকের প্রথমাংশের আলোচিত বিষয়টি বর্ণনা করো।",
+          ঘ: "উদ্দীপকের দ্বিতীয়াংশের আলোচিত বিষয়টি অত্যন্ত গুরুত্বপূর্ণ—বিশ্লেষণ করো।"
+        },
+        guide: {
+          ক: "মস্তিষ্কের কোনো অংশে রক্ত সরবরাহ হঠাৎ ব্যাহত হওয়া বা রক্তনালি ছিঁড়ে রক্তক্ষরণ হওয়ার ফলে মস্তিষ্কের কোষ ক্ষতিগ্রস্ত হয়ে আকস্মিক স্নায়বিক বৈকল্য দেখা দেওয়ার অবস্থাকে স্ট্রোক বলে।",
+          খ: "অ্যাট্রিওভেন্ট্রিকুলার নোড (AV node)-কে সেকেন্ড পেসমেকার বলা হয়। SA নোড থেকে উদ্দীপনা এলে এটি তা গ্রহণ করে ও বিলম্বিত করে হিস-এর বান্ডলে পাঠায়; SA নোড বিকল হলে AV নোড প্রতি মিনিটে ৪০–৬০ বার স্পন্দন সৃষ্টি করতে পারে।",
+          গ: "হৃৎপিণ্ডের কপাটিকাগুলোর অবস্থান ও কাজ বর্ণনা করতে হবে: ডান অলিন্দ-নিলয় ছিদ্রে ট্রাইকাসপিড কপাটিকা, বাম অলিন্দ-নিলয় ছিদ্রে বাইকাসপিড (মাইট্রাল) কপাটিকা, ডান নিলয় ও পালমোনারি ধমনির মুখে পালমোনারি সেমিলুনার কপাটিকা এবং বাম নিলয় ও অ্যাওর্টার মুখে অ্যাওর্টিক সেমিলুনার কপাটিকা রক্তের পশ্চাৎপ্রবাহ রোধ করে।",
+          ঘ: "রক্তের আয়তন বাড়লে কার্ডিয়াক আউটপুট ও ধমনির চাপ বৃদ্ধি পায়; রক্তের আয়তন কমলে রক্তচাপ কমে যায়। বৃক্কের রেনিন-অ্যাঞ্জিওটেনসিন-অ্যালডোস্টেরন ব্যবস্থা, এডিএইচ (ADH) ও ব্যারোরিসেপ্টর রক্তের আয়তন ও রক্তচাপের ভারসাম্য বজায় রাখতে গুরুত্বপূর্ণ ভূমিকা রাখে।"
+        }
+      },
+      {
+        id: 3,
+        label: "CQ ৩",
+        stimulus: "জনাব পলাশ হঠাৎ তার বুকে ব্যথা অনুভব করল। ডাক্তারের কাছে নিয়ে গেলে ডাক্তার পরীক্ষা নিরীক্ষা করে তাকে বললেন যে তার করোনারি ধমনির লুমেন প্রশস্ত করা জরুরি।",
+        parts: {
+          ক: "লসিকা কী?",
+          খ: "পোর্টাল সংবহনতন্ত্র বলতে কী বুঝ?",
+          গ: "উদ্দীপকে ডাক্তার যে চিকিৎসার কথা বললেন তা বর্ণনা করো।",
+          ঘ: "চিকিৎসাটি বাংলাদেশের প্রেক্ষাপটে কতটুকু নিরাপদ তা ব্যাখ্যা করো।"
+        },
+        guide: {
+          ক: "রক্তজালিকা থেকে পরিস্রুত হয়ে আন্তঃকোষীয় স্থানে আসা ঈষৎ ক্ষারীয়, হালকা হলুদাভ বা বর্ণহীন তরল সংযোজক কলাকে লসিকা বলে, যাতে লিম্ফোসাইট থাকে কিন্তু লোহিত রক্তকণিকা ও অণুচক্রিকা থাকে না।",
+          খ: "যে সংবহনতন্ত্রে কোনো অঙ্গ বা কলা থেকে উৎপন্ন শিরা হৃৎপিণ্ডে সরাসরি না গিয়ে অন্য কোনো অঙ্গে প্রবেশ করে পুনরায় কৈশিক জালিকায় বিভক্ত হয়, তাকে পোর্টাল সংবহনতন্ত্র বলে (যেমন—হেপাটিক পোর্টাল তন্ত্র)।",
+          গ: "করোনারি ধমনির লুমেন প্রশস্ত করার প্রধান চিকিৎসা হলো করোনারি এনজিওপ্লাস্টি (বেলুন এনজিওপ্লাস্টি ও স্টেন্ট স্থাপন)। ক্যাথেটারের মাধ্যমে সরু স্থানে বেলুন ফুলিয়ে প্লাক চাপা দেওয়া হয় এবং ধমনি খোলা রাখতে স্টেন্ট বসানো হয়।",
+          ঘ: "বাংলাদেশের বড় শহর ও কার্ডিয়াক সেন্টারগুলোতে আধুনিক ক্যাথল্যাব ও অভিজ্ঞ কার্ডিওলজিস্ট থাকায় এটি তুলনামূলকভাবে কার্যকর হলেও গ্রামীণ এলাকায় জরুরি সেবার সীমাবদ্ধতা, খরচ, ডুয়াল অ্যান্টি-প্ল্যাটলেট ওষুধের নিয়মিত ব্যবহার এবং রেস্টেনোসিস/রক্তক্ষরণের ঝুঁকির প্রেক্ষাপটে বাস্তবসম্মত ব্যাখ্যা দিতে হবে।"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. FIREBASE CLOUD PERSISTENCE SETUP
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let firebaseReady = false;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          firebaseReady = true;
+        }
+      } catch (err) {
+        console.warn("Firebase fallback active:", err);
+      }
+    }
+    const firebaseInitPromise = initFirebase();
+
+    async function fetchSavedCQByRoll(roll) {
+      try {
+        await firebaseInitPromise;
+        if (firebaseReady && db && auth?.currentUser) {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "hsc_bio_cq_submissions", roll);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            try {
+              localStorage.setItem(LOCAL_STORAGE_PREFIX + roll, JSON.stringify(data));
+            } catch (_) {}
+            return data;
+          }
+        }
+      } catch (err) {
+        console.warn("Firestore read notice:", err);
+      }
+
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_PREFIX + roll);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+
+      return null;
+    }
+
+    async function saveCQToCloudAndLocal(roll, payload) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_PREFIX + roll, JSON.stringify(payload));
+      } catch (_) {}
+
+      try {
+        await firebaseInitPromise;
+        if (firebaseReady && db && auth?.currentUser) {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "hsc_bio_cq_submissions", roll);
+          await setDoc(docRef, payload);
+        }
+      } catch (err) {
+        console.warn("Firestore write notice:", err);
+      }
+    }
+
+    // =========================================================================
+    // 4. STATE & HELPERS
+    // =========================================================================
+    let currentRoll = "";
+    let currentName = "";
+    let selectedCqs = new Set(); // Up to 2 CQ IDs (1, 2, 3)
+    // photosByCq: { 1: [ { id, cqId, dataUrl, imgbbUrl, uploading, error, fileName } ], ... }
+    let photosByCq = { 1: [], 2: [], 3: [] };
+    let latestSubmission = null;
+    let isSubmitting = false;
+    let isMentorAuthenticated = false;
+
+    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBnNum(val) {
+      return String(val).replace(/\d/g, d => bnDigits[Number(d)]);
+    }
+
+    function showToast(msg, icon = "ℹ️") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+    }
+
+    // =========================================================================
+    // 5. DAY / NIGHT MODE TOGGLE
+    // =========================================================================
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Day Mode";
+      } else {
+        document.documentElement.classList.remove("dark");
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Night Mode";
+      }
+      try {
+        localStorage.setItem("hsc_bio_cq_theme", isDark ? "dark" : "light");
+      } catch (_) {}
+    }
+
+    (() => {
+      let saved = "light";
+      try {
+        saved = localStorage.getItem("hsc_bio_cq_theme") || "light";
+      } catch (_) {}
+      applyTheme(saved === "dark");
+    })();
+
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    // =========================================================================
+    // 6. LOGIN & IMMEDIATE CQ RENDERING
+    // =========================================================================
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const startCqBtn = document.getElementById("start-cq-btn");
+    const startCqBtnText = document.getElementById("start-cq-btn-text");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+
+      const rawName = document.getElementById("student-name").value.trim();
+      const rawRoll = document.getElementById("student-roll").value.trim();
+
+      if (!rawName) {
+        loginError.textContent = "অনুগ্রহ করে তোমার নাম লেখো।";
+        loginError.classList.remove("hidden");
+        return;
+      }
+
+      if (!/^\d{5}$/.test(rawRoll) || !ALLOWED_ROLLS.has(rawRoll)) {
+        loginError.textContent = "দুঃখিত! প্রদত্ত রোল নম্বরটি অনুমোদিত নয়। সঠিক ৫ অঙ্কের রোল দাও।";
+        loginError.classList.remove("hidden");
+        return;
+      }
+
+      startCqBtn.disabled = true;
+      startCqBtnText.textContent = "যাচাই করা হচ্ছে...";
+
+      try {
+        const existing = await fetchSavedCQByRoll(rawRoll);
+        currentRoll = rawRoll;
+        currentName = existing?.studentName || rawName;
+        isMentorAuthenticated = false;
+
+        document.getElementById("header-roll-text").textContent = currentRoll;
+        document.getElementById("header-roll-badge").classList.remove("hidden");
+
+        if (existing) {
+          showCQResultScreen(existing, true);
+        } else {
+          openCQExam();
+        }
+      } finally {
+        startCqBtn.disabled = false;
+        startCqBtnText.textContent = "CQ প্রশ্ন দেখুন";
+      }
+    });
+
+    // =========================================================================
+    // 6B. MENTOR PRIVATE ACCESS BY ROLL + PASSWORD
+    // =========================================================================
+    const toggleMentorLoginBtn = document.getElementById("toggle-mentor-login-btn");
+    const mentorLoginForm = document.getElementById("mentor-login-form");
+    const mentorLoginError = document.getElementById("mentor-login-error");
+    const mentorOpenSheetBtn = document.getElementById("mentor-open-sheet-btn");
+
+    toggleMentorLoginBtn.addEventListener("click", () => {
+      mentorLoginForm.classList.toggle("hidden");
+      mentorLoginError.classList.add("hidden");
+    });
+
+    mentorLoginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      mentorLoginError.classList.add("hidden");
+
+      const targetRoll = document.getElementById("mentor-target-roll").value.trim();
+      const passInput = document.getElementById("mentor-secret-pass").value.trim();
+
+      if (!MENTOR_PASSWORDS.has(passInput)) {
+        mentorLoginError.textContent = "ভুল মেন্টর পাসওয়ার্ড! অনুমোদিত মেন্টর পাসওয়ার্ড দাও।";
+        mentorLoginError.classList.remove("hidden");
+        return;
+      }
+
+      if (!/^\d{5}$/.test(targetRoll) || !ALLOWED_ROLLS.has(targetRoll)) {
+        mentorLoginError.textContent = "সঠিক ৫ অঙ্কের শিক্ষার্থী রোল নম্বর দাও।";
+        mentorLoginError.classList.remove("hidden");
+        return;
+      }
+
+      mentorOpenSheetBtn.disabled = true;
+      mentorOpenSheetBtn.textContent = "খাতা খোঁজা হচ্ছে...";
+
+      try {
+        const savedRecord = await fetchSavedCQByRoll(targetRoll);
+        if (!savedRecord) {
+          mentorLoginError.textContent = `রোল ${targetRoll}-এর কোনো জমা দেওয়া CQ খাতা পাওয়া যায়নি।`;
+          mentorLoginError.classList.remove("hidden");
+          return;
+        }
+
+        currentRoll = targetRoll;
+        currentName = savedRecord.studentName || `রোল ${targetRoll}`;
+        isMentorAuthenticated = true;
+        document.getElementById("header-roll-text").textContent = `${targetRoll} (মেন্টর ভিউ)`;
+        document.getElementById("header-roll-badge").classList.remove("hidden");
+        showCQResultScreen(savedRecord, true);
+        showToast(`রোল ${targetRoll}-এর খাতা ওপেন হয়েছে`, "🔓");
+      } finally {
+        mentorOpenSheetBtn.disabled = false;
+        mentorOpenSheetBtn.textContent = "খাতা ও ছবি দেখুন";
+      }
+    });
+
+    // Save Mentor Obtained Marks & Remark to Cloud + Local Storage
+    document.getElementById("save-mentor-marks-btn").addEventListener("click", async () => {
+      if (!latestSubmission || !isMentorAuthenticated) return;
+
+      const marksInputEl = document.getElementById("mentor-marks-input");
+      const remarkInputEl = document.getElementById("mentor-remark-input");
+      const gradeStatusEl = document.getElementById("mentor-grade-status");
+
+      const rawMarks = marksInputEl.value.trim();
+      const parsedMarks = Number(rawMarks);
+
+      if (rawMarks === "" || Number.isNaN(parsedMarks) || parsedMarks < 0 || parsedMarks > 20) {
+        gradeStatusEl.textContent = "০ থেকে ২০-এর মধ্যে সঠিক প্রাপ্ত নম্বর লিখুন।";
+        gradeStatusEl.className = "text-xs font-bold text-rose-600 dark:text-rose-400";
+        return;
+      }
+
+      const cleanRemark = remarkInputEl.value.trim();
+      const updatedRecord = {
+        ...latestSubmission,
+        obtainedMarks: parsedMarks,
+        mentorRemark: cleanRemark,
+        checkedAt: new Date().toLocaleString("bn-BD", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+      };
+
+      const saveBtn = document.getElementById("save-mentor-marks-btn");
+      saveBtn.disabled = true;
+      saveBtn.textContent = "সেভ হচ্ছে...";
+
+      try {
+        await saveCQToCloudAndLocal(updatedRecord.roll, updatedRecord);
+        latestSubmission = updatedRecord;
+        updateObtainedMarksDisplay(updatedRecord);
+        document.getElementById("mentor-marks-saved-badge").classList.remove("hidden");
+        gradeStatusEl.textContent = `রোল ${updatedRecord.roll}-এর প্রাপ্ত নম্বর (${toBnNum(parsedMarks)} / ২০) সংরক্ষিত হয়েছে।`;
+        gradeStatusEl.className = "text-xs font-bold text-emerald-600 dark:text-emerald-400";
+        showToast("প্রাপ্ত নম্বর সংরক্ষিত হয়েছে!", "✅");
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "প্রাপ্ত নম্বর সেভ করুন";
+      }
+    });
+
+    function updateObtainedMarksDisplay(data) {
+      const marksEl = document.getElementById("res-cq-obtained-marks");
+      const remarkBox = document.getElementById("res-cq-mentor-remark-box");
+      const remarkText = document.getElementById("res-cq-mentor-remark-text");
+
+      if (marksEl) {
+        if (typeof data.obtainedMarks === "number" && !Number.isNaN(data.obtainedMarks)) {
+          marksEl.textContent = `${toBnNum(data.obtainedMarks)} / ২০`;
+        } else {
+          marksEl.textContent = "অপেক্ষমাণ (চেক করা হয়নি)";
+        }
+      }
+
+      if (remarkBox && remarkText) {
+        if (data.mentorRemark && data.mentorRemark.trim() !== "") {
+          remarkText.textContent = data.mentorRemark.trim();
+          remarkBox.classList.remove("hidden");
+        } else {
+          remarkBox.classList.add("hidden");
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDER 3 CQ QUESTIONS & PHOTO UPLOAD / COMPRESSION
+    // =========================================================================
+    function openCQExam() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("cq-exam-screen").classList.remove("hidden");
+      document.getElementById("cq-progress-bar-wrap").classList.remove("hidden");
+
+      document.getElementById("cq-student-name").textContent = currentName;
+      document.getElementById("cq-student-roll").textContent = currentRoll;
+
+      renderCQQuestions();
+      updateCQSelectionUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderCQQuestions() {
+      const container = document.getElementById("cq-questions-container");
+      container.innerHTML = CQ_QUESTIONS.map((cq) => {
+        const isChecked = selectedCqs.has(cq.id);
+        return `
+          <article id="cq-card-${cq.id}" class="theme-card cq-select-card rounded-2xl p-5 sm:p-6 shadow-xs ${isChecked ? "active-cq" : ""}">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-xl bg-teal-600 text-white font-bold text-sm">${toBnNum(cq.id)}।</span>
+                <h3 class="text-lg font-bold">সৃজনশীল প্রশ্ন — ${toBnNum(cq.id)} (মান: ১০)</h3>
+              </div>
+
+              <label class="fast-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl theme-subtle font-bold text-sm">
+                <input
+                  type="checkbox"
+                  data-cq-toggle="${cq.id}"
+                  ${isChecked ? "checked" : ""}
+                  class="w-4 h-4 accent-teal-600 cursor-pointer"
+                />
+                <span>এই CQ-এর উত্তর দেব</span>
+              </label>
+            </div>
+
+            <p class="p-3.5 rounded-xl theme-subtle text-sm sm:text-base leading-relaxed mb-4">
+              ${cq.stimulus}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm sm:text-base mb-5">
+              <div class="p-3 rounded-xl theme-subtle"><strong>(ক)</strong> ${cq.parts.ক} <span class="text-xs theme-muted">(১)</span></div>
+              <div class="p-3 rounded-xl theme-subtle"><strong>(খ)</strong> ${cq.parts.খ} <span class="text-xs theme-muted">(২)</span></div>
+              <div class="p-3 rounded-xl theme-subtle"><strong>(গ)</strong> ${cq.parts.গ} <span class="text-xs theme-muted">(৩)</span></div>
+              <div class="p-3 rounded-xl theme-subtle"><strong>(ঘ)</strong> ${cq.parts.ঘ} <span class="text-xs theme-muted">(৪)</span></div>
+            </div>
+
+            <!-- Optional Camera / Gallery Photo Upload Box -->
+            <div class="p-4 rounded-xl border border-dashed border-teal-500/40 theme-subtle space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-sm font-bold">📷 খাতার ছবি যুক্ত করুন (ঐচ্ছিক)</p>
+                  <p class="text-xs theme-muted">ক্যামেরা দিয়ে ছবি তুলতে বা গ্যালারি থেকে সিলেক্ট করতে পারো (ছবি ছাড়াও জমা দেওয়া যাবে)</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <label class="fast-btn px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                    <span>📸 ক্যামেরা</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      data-cq-photo-input="${cq.id}"
+                      class="hidden"
+                    />
+                  </label>
+
+                  <label class="fast-btn px-3.5 py-2 rounded-xl theme-card hover:border-teal-500 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                    <span>🖼️ গ্যালারি</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      data-cq-photo-input="${cq.id}"
+                      class="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <div id="cq-photo-list-${cq.id}" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Bind checkbox selection (max 2 CQs)
+      container.querySelectorAll("[data-cq-toggle]").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const cqId = Number(e.target.dataset.cqToggle);
+          if (e.target.checked) {
+            if (selectedCqs.size >= 2) {
+              e.target.checked = false;
+              showToast("তুমি সর্বোচ্চ ২টি CQ নির্বাচন করতে পারবে!", "⚠️");
+              return;
+            }
+            selectedCqs.add(cqId);
+          } else {
+            selectedCqs.delete(cqId);
+          }
+          updateCQSelectionUI();
+        });
+      });
+
+      // Bind file inputs
+      container.querySelectorAll("[data-cq-photo-input]").forEach((input) => {
+        input.addEventListener("change", async (e) => {
+          const cqId = Number(e.target.dataset.cqPhotoInput);
+          const files = Array.from(e.target.files || []).filter(f => f.type.startsWith("image/"));
+          e.target.value = "";
+          if (!files.length) return;
+
+          // Auto-select this CQ if user adds photos for it and < 2 selected
+          if (!selectedCqs.has(cqId) && selectedCqs.size < 2) {
+            selectedCqs.add(cqId);
+            const checkbox = container.querySelector(`[data-cq-toggle="${cqId}"]`);
+            if (checkbox) checkbox.checked = true;
+            updateCQSelectionUI();
+          }
+
+          for (const file of files) {
+            await processAndUploadPhoto(cqId, file);
+          }
+        });
+      });
+
+      // Re-render any existing photos
+      [1, 2, 3].forEach(renderPhotoThumbnailsForCq);
+    }
+
+    function updateCQSelectionUI() {
+      [1, 2, 3].forEach((id) => {
+        const card = document.getElementById(`cq-card-${id}`);
+        if (card) {
+          card.classList.toggle("active-cq", selectedCqs.has(id));
+        }
+      });
+
+      document.getElementById("selected-cq-count").textContent = toBnNum(selectedCqs.size);
+
+      const totalPhotos = [1, 2, 3].reduce((acc, id) => acc + photosByCq[id].length, 0);
+      document.getElementById("uploaded-photo-count").textContent = toBnNum(totalPhotos);
+    }
+
+    function compressImageToDataUrl(file, maxWidth = 1100, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("ফাইল পড়া যায়নি"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("ছবি লোড করা যায়নি"));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadBase64ToImgBB(dataUrl, fileName) {
+      const base64Part = dataUrl.split(",")[1];
+      const formData = new FormData();
+      formData.append("key", IMGBB_API_KEY);
+      formData.append("image", base64Part);
+      formData.append("name", `Roll-${currentRoll}-${fileName.replace(/\.[^/.]+$/, "")}`);
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const res = await fetch("https://api.imgbb.com/1/upload", {
+          method: "POST",
+          body: formData,
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        const json = await res.json();
+        if (json?.success && json?.data?.url) {
+          return json.data.url;
+        }
+        throw new Error("ImgBB upload failed");
+      } catch (err) {
+        clearTimeout(timeoutId);
+        throw err;
+      }
+    }
+
+    async function processAndUploadPhoto(cqId, file) {
+      const photoId = `${cqId}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const entry = {
+        id: photoId,
+        cqId,
+        fileName: file.name || "sheet.jpg",
+        dataUrl: "",
+        imgbbUrl: "",
+        uploading: true,
+        error: false
+      };
+
+      photosByCq[cqId].push(entry);
+      updateCQSelectionUI();
+      renderPhotoThumbnailsForCq(cqId);
+
+      try {
+        entry.dataUrl = await compressImageToDataUrl(file);
+        renderPhotoThumbnailsForCq(cqId);
+
+        const url = await uploadBase64ToImgBB(entry.dataUrl, entry.fileName);
+        entry.imgbbUrl = url;
+        entry.uploading = false;
+        entry.error = false;
+        showToast("খাতার ছবি সংযুক্ত হয়েছে!", "✅");
+      } catch (_) {
+        // Keep compressed local dataUrl so mentor & student still have the image even if ImgBB times out
+        entry.uploading = false;
+        entry.error = true;
+        showToast("লিংক জেনারেটে দেরি হলেও ছবি লোকাল/রিভিউতে সংরক্ষিত হয়েছে।", "ℹ️");
+      }
+
+      renderPhotoThumbnailsForCq(cqId);
+    }
+
+    function renderPhotoThumbnailsForCq(cqId) {
+      const listEl = document.getElementById(`cq-photo-list-${cqId}`);
+      if (!listEl) return;
+
+      const list = photosByCq[cqId] || [];
+      if (!list.length) {
+        listEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = list.map((p, idx) => `
+        <div class="relative rounded-xl overflow-hidden theme-card p-1.5 shadow-xs">
+          <img
+            src="${p.dataUrl}"
+            alt="CQ ${cqId} Page ${idx + 1}"
+            class="w-full h-28 object-cover rounded-lg bg-slate-200 dark:bg-slate-800"
+          />
+          <div class="mt-1.5 flex items-center justify-between gap-1 px-1 text-xs">
+            <span class="truncate font-semibold">
+              ${p.uploading ? "⏳ প্রসেস হচ্ছে..." : `পাতা ${toBnNum(idx + 1)}`}
+            </span>
+            <button
+              type="button"
+              data-remove-photo="${p.id}"
+              data-cq-id="${cqId}"
+              class="fast-btn text-rose-600 dark:text-rose-400 font-bold px-1.5 py-0.5 rounded hover:bg-rose-500/10"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll("[data-remove-photo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pid = btn.dataset.removePhoto;
+          const targetCq = Number(btn.dataset.cqId);
+          photosByCq[targetCq] = photosByCq[targetCq].filter(item => item.id !== pid);
+          updateCQSelectionUI();
+          renderPhotoThumbnailsForCq(targetCq);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. SUBMISSION (PHOTO OPTIONAL, ANY 2 CQs REQUIRED)
+    // =========================================================================
+    const confirmModal = document.getElementById("cq-confirm-modal");
+
+    function handleSubmitClick() {
+      if (selectedCqs.size < 2) {
+        showToast("অনুগ্রহ করে ৩টি CQ-এর মধ্যে যেকোনো ২টি নির্বাচন করো!", "⚠️");
+        return;
+      }
+      const totalPhotos = [1, 2, 3].reduce((acc, id) => acc + photosByCq[id].length, 0);
+      document.getElementById("cq-confirm-text").textContent =
+        `তুমি ${toBnNum(selectedCqs.size)}টি CQ (${Array.from(selectedCqs).sort().map(n => "CQ " + toBnNum(n)).join(" ও ")}) এবং ${toBnNum(totalPhotos)}টি খাতার ছবি নির্বাচন করেছো। উত্তরপত্র জমা দিতে চাও?`;
+      confirmModal.classList.remove("hidden");
+    }
+
+    document.getElementById("top-cq-submit-btn").addEventListener("click", handleSubmitClick);
+    document.getElementById("bottom-cq-submit-btn").addEventListener("click", handleSubmitClick);
+    document.getElementById("cancel-cq-submit-btn").addEventListener("click", () => confirmModal.classList.add("hidden"));
+    document.getElementById("confirm-cq-submit-btn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      submitCQExam();
+    });
+
+    async function submitCQExam() {
+      if (isSubmitting) return;
+      isSubmitting = true;
+
+      const statusBox = document.getElementById("cq-submit-status");
+      statusBox.classList.remove("hidden");
+      statusBox.textContent = "উত্তরপত্র জমা দেওয়া হচ্ছে...";
+
+      const sortedCqs = Array.from(selectedCqs).sort((a, b) => a - b);
+      const allPhotos = [];
+      [1, 2, 3].forEach((cqId) => {
+        (photosByCq[cqId] || []).forEach((p, idx) => {
+          allPhotos.push({
+            cqId,
+            pageNo: idx + 1,
+            dataUrl: p.dataUrl,
+            imgbbUrl: p.imgbbUrl || ""
+          });
+        });
+      });
+
+      const noteText = document.getElementById("cq-student-note").value.trim();
+      const timestampStr = new Date().toLocaleString("bn-BD", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const payload = {
+        roll: currentRoll,
+        studentName: currentName,
+        selectedCqs: sortedCqs,
+        selectedLabel: sortedCqs.map(n => `CQ ${toBnNum(n)}`).join(" ও "),
+        note: noteText || "নেই",
+        submittedAt: timestampStr,
+        obtainedMarks: null,
+        mentorRemark: "",
+        photos: allPhotos.map(p => ({
+          cqId: p.cqId,
+          pageNo: p.pageNo,
+          imgbbUrl: p.imgbbUrl,
+          dataUrl: p.dataUrl
+        }))
+      };
+
+      await saveCQToCloudAndLocal(currentRoll, payload);
+      showCQResultScreen(payload, false);
+      await sendCQToFormspree(payload);
+    }
+
+    async function sendCQToFormspree(payload) {
+      const iconEl = document.getElementById("formspree-cq-icon");
+      const textEl = document.getElementById("formspree-cq-text");
+      const retryBtn = document.getElementById("retry-formspree-cq-btn");
+
+      if (iconEl) iconEl.textContent = "⏳";
+      if (textEl) textEl.textContent = "Formspree-তে তথ্য পাঠানো হচ্ছে...";
+      if (retryBtn) retryBtn.classList.add("hidden");
+
+      try {
+        const linksText = payload.photos.length
+          ? payload.photos.map((p, i) => `#${i + 1} (CQ ${p.cqId}, Page ${p.pageNo}): ${p.imgbbUrl || "[Embedded Photo Attached]"}`).join("\n")
+          : "No photos attached (submitted without photos)";
+
+        const bodyObj = {
+          _subject: `Biology CQ Exam - Roll ${payload.roll} (${payload.studentName})`,
+          roll: payload.roll,
+          student_name: payload.studentName,
+          selected_cqs: payload.selectedLabel,
+          photo_count: payload.photos.length,
+          photo_links_summary: linksText,
+          student_note: payload.note,
+          submitted_at: payload.submittedAt
+        };
+
+        payload.photos.forEach((p, idx) => {
+          bodyObj[`photo_${idx + 1}_cq${p.cqId}_page${p.pageNo}`] = p.imgbbUrl || "Embedded image in record";
+        });
+
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(bodyObj)
+        });
+
+        const resData = await res.json().catch(() => ({}));
+
+        if (res.ok) {
+          if (iconEl) iconEl.textContent = "✅";
+          if (textEl) {
+            textEl.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-semibold">রোল ${payload.roll}-এর CQ তথ্য Formspree-তে সফলভাবে পাঠানো হয়েছে।</span>`;
+          }
+          if (retryBtn) retryBtn.classList.add("hidden");
+        } else {
+          const errMsg = resData?.error || resData?.errors?.[0]?.message || `HTTP ${res.status}`;
+          if (iconEl) iconEl.textContent = "⚠️";
+          if (textEl) {
+            textEl.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">Formspree পাঠাতে সমস্যা হয়েছে (${errMsg})।</span>`;
+          }
+          if (retryBtn) retryBtn.classList.remove("hidden");
+        }
+      } catch (err) {
+        console.warn("Formspree network notice:", err);
+        if (iconEl) iconEl.textContent = "⚠️";
+        if (textEl) {
+          textEl.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">নেটওয়ার্ক বা ব্রাউজার ব্লকের কারণে Formspree-তে পাঠানো যায়নি।</span>`;
+        }
+        if (retryBtn) retryBtn.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("retry-formspree-cq-btn").addEventListener("click", async () => {
+      if (!latestSubmission) return;
+      showToast("Formspree-তে পুনরায় পাঠানো হচ্ছে...", "📤");
+      await sendCQToFormspree(latestSubmission);
+    });
+
+    // =========================================================================
+    // 9. RESULT SCREEN, MENTOR PHOTO VIEWER & WHITE SOLVE SHEET DOWNLOAD
+    // =========================================================================
+    function showCQResultScreen(data, isPrevious) {
+      latestSubmission = data;
+
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("cq-exam-screen").classList.add("hidden");
+      document.getElementById("cq-progress-bar-wrap").classList.add("hidden");
+      document.getElementById("cq-result-screen").classList.remove("hidden");
+
+      document.getElementById("cq-locked-banner").classList.toggle("hidden", !isPrevious);
+      document.getElementById("res-cq-name").textContent = data.studentName;
+      document.getElementById("res-cq-roll").textContent = data.roll;
+      document.getElementById("res-cq-time").textContent = data.submittedAt || "-";
+      document.getElementById("res-cq-selected").textContent = data.selectedLabel || "-";
+      document.getElementById("res-cq-photos").textContent = `${toBnNum((data.photos || []).length)}টি`;
+      updateObtainedMarksDisplay(data);
+
+      const gradingBox = document.getElementById("mentor-grading-box");
+      if (isMentorAuthenticated) {
+        gradingBox.classList.remove("hidden");
+        document.getElementById("mentor-marks-input").value =
+          typeof data.obtainedMarks === "number" && !Number.isNaN(data.obtainedMarks) ? String(data.obtainedMarks) : "";
+        document.getElementById("mentor-remark-input").value = data.mentorRemark || "";
+        document.getElementById("mentor-marks-saved-badge").classList.toggle(
+          "hidden",
+          !(typeof data.obtainedMarks === "number" && !Number.isNaN(data.obtainedMarks))
+        );
+      } else {
+        gradingBox.classList.add("hidden");
+      }
+
+      const noteBox = document.getElementById("res-cq-note-box");
+      const noteText = document.getElementById("res-cq-note-text");
+      if (noteBox && noteText) {
+        if (data.note && data.note !== "নেই") {
+          noteBox.classList.remove("hidden");
+          noteText.textContent = data.note;
+        } else {
+          noteBox.classList.add("hidden");
+        }
+      }
+
+      renderMentorPhotos(data.photos || [], data.roll);
+      renderCQSolveGuide(data.selectedCqs || []);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderMentorPhotos(photos, roll) {
+      const grid = document.getElementById("mentor-photos-grid");
+      if (!photos.length) {
+        grid.innerHTML = `
+          <div class="col-span-full p-5 rounded-xl theme-subtle text-center text-sm theme-muted">
+            এই পরীক্ষার্থী কোনো খাতার ছবি যুক্ত করেননি (ছবি ছাড়া উত্তরপত্র জমা দিয়েছেন)।
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = photos.map((p, index) => `
+        <div class="theme-subtle rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>CQ ${toBnNum(p.cqId)} • পাতা ${toBnNum(p.pageNo)}</span>
+            <a
+              href="${p.dataUrl}"
+              download="Roll_${roll}_CQ${p.cqId}_Page${p.pageNo}.jpg"
+              class="px-2.5 py-1 rounded-lg bg-teal-600 text-white hover:bg-teal-700"
+            >
+              📥 ছবি ডাউনলোড
+            </a>
+          </div>
+          <img
+            src="${p.dataUrl}"
+            alt="Roll ${roll} CQ ${p.cqId} Page ${p.pageNo}"
+            class="w-full max-h-80 object-contain rounded-lg bg-white border border-slate-200"
+          />
+          ${p.imgbbUrl ? `<p class="text-[11px] theme-muted break-all">লিংক: ${p.imgbbUrl}</p>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderCQSolveGuide(selectedList) {
+      const container = document.getElementById("cq-solve-container");
+      container.innerHTML = CQ_QUESTIONS.map((cq) => {
+        const chosenBadge = selectedList.includes(cq.id)
+          ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">✓ নির্বাচিত CQ</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold theme-subtle theme-muted">অনির্বাচিত</span>`;
+
+        return `
+          <div class="theme-card rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-lg font-bold">${toBnNum(cq.id)}। সৃজনশীল প্রশ্ন — ${toBnNum(cq.id)}</h4>
+              ${chosenBadge}
+            </div>
+            <p class="text-sm theme-muted">${cq.stimulus}</p>
+            <div class="space-y-2 text-sm">
+              <div class="p-3 rounded-xl theme-subtle"><strong>(ক) ${cq.parts.ক}</strong><br/><span class="theme-muted">${cq.guide.ক}</span></div>
+              <div class="p-3 rounded-xl theme-subtle"><strong>(খ) ${cq.parts.খ}</strong><br/><span class="theme-muted">${cq.guide.খ}</span></div>
+              <div class="p-3 rounded-xl theme-subtle"><strong>(গ) ${cq.parts.গ}</strong><br/><span class="theme-muted">${cq.guide.গ}</span></div>
+              <div class="p-3 rounded-xl theme-subtle"><strong>(ঘ) ${cq.parts.ঘ}</strong><br/><span class="theme-muted">${cq.guide.ঘ}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 10. PURE WHITE-BACKGROUND SOLVE SHEET DOWNLOAD & PRINT
+    // =========================================================================
+    function buildWhiteCQSolveHTML(data) {
+      const selectedList = data.selectedCqs || [];
+      const cardsHtml = CQ_QUESTIONS.map((cq) => {
+        const isSel = selectedList.includes(cq.id);
+        return `
+          <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:16px;margin-bottom:16px;page-break-inside:avoid;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="font-size:16px;color:#0f172a;">${toBnNum(cq.id)}। সৃজনশীল প্রশ্ন — ${toBnNum(cq.id)} (মান: ১০)</strong>
+              <span style="font-size:12px;font-weight:700;color:${isSel ? '#15803d' : '#64748b'};">${isSel ? '[✓ নির্বাচিত]' : '[অনির্বাচিত]'}</span>
+            </div>
+            <p style="margin:0 0 10px;font-size:14px;color:#1e293b;background:#f8fafc;padding:10px;border-radius:6px;">${cq.stimulus}</p>
+            <div style="font-size:14px;color:#111827;line-height:1.6;">
+              <p style="margin:6px 0;"><strong>(ক) ${cq.parts.ক}</strong> — ${cq.guide.ক}</p>
+              <p style="margin:6px 0;"><strong>(খ) ${cq.parts.খ}</strong> — ${cq.guide.খ}</p>
+              <p style="margin:6px 0;"><strong>(গ) ${cq.parts.গ}</strong> — ${cq.guide.গ}</p>
+              <p style="margin:6px 0;"><strong>(ঘ) ${cq.parts.ঘ}</strong> — ${cq.guide.ঘ}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>CQ Solve Sheet - Roll ${data.roll}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: #ffffff !important;
+      color: #111827 !important;
+      margin: 0;
+      padding: 24px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; background: #ffffff; }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="border-bottom:2px solid #0f766e;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h1 style="margin:0;font-size:21px;color:#0f766e;">জীববিজ্ঞান ২য় পত্র — অধ্যায় ৪ (রক্ত ও সঞ্চালন)</h1>
+        <p style="margin:4px 0 0;font-size:14px;color:#334155;">সৃজনশীল (CQ) সমাধান শিট</p>
+      </div>
+      <button class="no-print" onclick="window.print()" style="background:#0f766e;color:#fff;border:none;padding:9px 16px;border-radius:8px;font-weight:700;cursor:pointer;">
+        🖨️ প্রিন্ট / PDF
+      </button>
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:14px;">
+      <strong>নাম:</strong> ${data.studentName} &nbsp;|&nbsp;
+      <strong>রোল:</strong> ${data.roll} &nbsp;|&nbsp;
+      <strong>প্রাপ্ত নম্বর:</strong> ${typeof data.obtainedMarks === "number" && !Number.isNaN(data.obtainedMarks) ? `${toBnNum(data.obtainedMarks)} / ২০` : "অপেক্ষমাণ"} &nbsp;|&nbsp;
+      <strong>নির্বাচিত CQ:</strong> ${data.selectedLabel || "-"} &nbsp;|&nbsp;
+      <strong>ছবি:</strong> ${toBnNum((data.photos || []).length)}টি
+    </div>
+
+    ${cardsHtml}
+  </div>
+</body>
+</html>`;
+    }
+
+    document.getElementById("download-cq-solve-btn").addEventListener("click", () => {
+      if (!latestSubmission) return;
+      const html = buildWhiteCQSolveHTML(latestSubmission);
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `CQ_Solve_Sheet_Roll_${latestSubmission.roll}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("সাদা ব্যাকগ্রাউন্ডের CQ সলভ শিট ডাউনলোড শুরু হয়েছে!", "📥");
+    });
+
+    document.getElementById("print-cq-solve-btn").addEventListener("click", () => {
+      if (!latestSubmission) return;
+      const html = buildWhiteCQSolveHTML(latestSubmission);
+      const win = window.open("", "_blank");
+      if (win) {
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+        setTimeout(() => win.print(), 400);
+      } else {
+        showToast("পপ-আপ ব্লক থাকলে ডাউনলোড বাটনটি ব্যবহার করো।", "⚠️");
+      }
+    });
+  </script>
+</body>
+</html>
